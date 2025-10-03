@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAM Network - Earn Money</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            max-width: 480px;
+            margin: 0 auto;
+            padding-bottom: 70px;
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .balance {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 5px;
+        }
+
+        /* Task List */
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-name {
+            font-weight: 500;
+        }
+
+        .task-reward {
+            color: #6a11cb;
+            font-weight: bold;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #666;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #6a11cb;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #6a11cb;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Hidden class for page navigation */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Login/Register Styles */
+        .auth-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .auth-link {
+            color: #6a11cb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <!-- Monetag SDK -->
+    <script src='//libtl.com/sdk.js' data-zone='9943616' data-sdk='show_9943616'></script>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2 class="auth-title">Login to SAM Network</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <div class="auth-switch">
+                    <p>Don't have an account? <a href="#" class="auth-link" id="show-register">Register</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2 class="auth-title">Register for SAM Network</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+                <div class="auth-switch">
+                    <p>Already have an account? <a href="#" class="auth-link" id="show-login">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (shown after login) -->
+    <div id="app" class="page">
+        <!-- Header -->
+        <div class="header">
+            <h1>SAM Network (CEO)</h1>
+            <div class="balance" id="user-balance">1BDT</div>
+        </div>
+
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <div class="container">
+                <div class="card">
+                    <h2>Welcome SAM Network (CEO)</h2>
+                    <p>Start Earning Money Now</p>
+                    <button class="btn btn-primary" id="earn-now-btn">Earn Now</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-earnings">1BDT</div>
+                        <div class="stat-label">Total Earnings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-ads">1</div>
+                        <div class="stat-label">Total Ads Watched</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <button class="btn btn-secondary" id="refer-earn-btn">Refer & Earn</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Earn Page -->
+        <div id="earn-page" class="page">
+            <div class="container">
+                <div class="card">
+                    <h2>Earn Rewards</h2>
+                    
+                    <div class="progress-container">
+                        <h3>Today's Ad Tasks</h3>
+                        <div class="task-item">
+                            <span>Total Tasks:</span>
+                            <span id="total-tasks">30</span>
+                        </div>
+                        <div class="task-item">
+                            <span>Completed:</span>
+                            <span id="completed-tasks">1</span>
+                        </div>
+                        <div class="task-item">
+                            <span>Remaining:</span>
+                            <span id="remaining-tasks">29</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" id="task-progress" style="width: 3.33%;"></div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="start-task-btn">Start Task ►</button>
+                </div>
+
+                <div class="card">
+                    <h3>Daily Tasks</h3>
+                    <div class="task-item">
+                        <span class="task-name">Sb Lab</span>
+                        <span class="task-reward">Reward: BDT10.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Withdraw Page -->
+        <div id="withdraw-page" class="page">
+            <div class="container">
+                <div class="card">
+                    <h2>Withdraw Funds</h2>
+                    <p>Available Balance: <span id="withdraw-balance">1BDT</span></p>
+                    
+                    <div style="margin: 20px 0; border-top: 1px solid #eee;"></div>
+                    
+                    <h3>Request Withdrawal</h3>
+                    <form id="withdraw-form">
+                        <div class="form-group">
+                            <label>Withdrawal Method</label>
+                            <select class="form-control" id="withdraw-method" required>
+                                <option value="">Select a method</option>
+                                <option value="bkash">Bkash</option>
+                                <option value="nagad">Nagad</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" class="form-control" id="withdraw-amount" placeholder="Enter amount" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="number-label">Enter Your Bkash/Nagad Number</label>
+                            <input type="text" class="form-control" id="withdraw-number" placeholder="Number" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Withdrawal 😊</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <a href="#" class="btn btn-secondary">Refer & Earn</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile-page" class="page">
+            <div class="container">
+                <div class="card">
+                    <h2>User Profile</h2>
+                    <p><strong>SAM Network (CEO)</strong></p>
+                    <p>Username: <span id="profile-username">@sammetworkowner</span></p>
+                    <p>Balance: <span id="profile-balance">1BDT</span></p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Earnings</h3>
+                    <div class="stat-value" id="profile-earnings">1BDT</div>
+                </div>
+
+                <div class="card">
+                    <button class="btn btn-secondary" id="profile-refer-btn">Refer & Earn</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Refer Page -->
+        <div id="refer-page" class="page">
+            <div class="container">
+                <div class="card">
+                    <h2>Referral Program</h2>
+                    <h3>Your Referral Link</h3>
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="referral-link" value="https://t.me/EarnGhor_Bot?startap" readonly>
+                        <button class="btn btn-secondary" id="copy-link-btn" style="margin-top: 10px;">Copy Link</button>
+                    </div>
+                    <p>Share your referral link and earn rewards for every friend who joins!</p>
+                    <button class="btn btn-primary" id="share-telegram-btn">Share on Telegram</button>
+                </div>
+
+                <div class="card">
+                    <h3>Total Referrals</h3>
+                    <div class="stat-value" id="total-referrals">0</div>
+                    <button class="btn btn-secondary">Refer & Earn</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="#" class="nav-item active" data-page="home-page">
+                <i>🏠</i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" data-page="earn-page">
+                <i>💰</i>
+                <span>Earn</span>
+            </a>
+            <a href="#" class="nav-item" data-page="withdraw-page">
+                <i>📤</i>
+                <span>Withdraw</span>
+            </a>
+            <a href="#" class="nav-item" data-page="profile-page">
+                <i>👤</i>
+                <span>Profile</span>
+            </a>
+            <a href="#" class="nav-item" data-page="refer-page">
+                <i>👥</i>
+                <span>Refer</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBKnmsuQs7uvsZcrDa16xwqXygiSvRtiGQ",
+            authDomain: "earn-with-sam-network-6c15c.firebaseapp.com",
+            databaseURL: "https://earn-with-sam-network-6c15c-default-rtdb.firebaseio.com",
+            projectId: "earn-with-sam-network-6c15c",
+            storageBucket: "earn-with-sam-network-6c15c.firebasestorage.app",
+            messagingSenderId: "29652454907",
+            appId: "1:29652454907:web:313af8ade64d280de90f5e",
+            measurementId: "G-XL2ZQR10XF"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.database();
+
+        // Current User Data
+        let currentUser = null;
+        let userData = null;
+
+        // DOM Elements
+        const loginPage = document.getElementById('login-page');
+        const registerPage = document.getElementById('register-page');
+        const app = document.getElementById('app');
+        const pages = document.querySelectorAll('.page');
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        // Login/Register Forms
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const showRegister = document.getElementById('show-register');
+        const showLogin = document.getElementById('show-login');
+        
+        // Navigation
+        const earnNowBtn = document.getElementById('earn-now-btn');
+        const referEarnBtn = document.getElementById('refer-earn-btn');
+        const startTaskBtn = document.getElementById('start-task-btn');
+        const withdrawForm = document.getElementById('withdraw-form');
+        const profileReferBtn = document.getElementById('profile-refer-btn');
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const shareTelegramBtn = document.getElementById('share-telegram-btn');
+        const withdrawMethod = document.getElementById('withdraw-method');
+        const numberLabel = document.getElementById('number-label');
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', initApp);
+        
+        // Navigation
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = item.getAttribute('data-page');
+                showPage(pageId);
+                
+                // Update active nav item
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+
+        // Auth Navigation
+        showRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('register-page');
+        });
+
+        showLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('login-page');
+        });
+
+        // Form Submissions
+        loginForm.addEventListener('submit', handleLogin);
+        registerForm.addEventListener('submit', handleRegister);
+        withdrawForm.addEventListener('submit', handleWithdraw);
+        
+        // Button Clicks
+        earnNowBtn.addEventListener('click', () => showPage('earn-page'));
+        referEarnBtn.addEventListener('click', () => showPage('refer-page'));
+        profileReferBtn.addEventListener('click', () => showPage('refer-page'));
+        startTaskBtn.addEventListener('click', startTask);
+        copyLinkBtn.addEventListener('click', copyReferralLink);
+        shareTelegramBtn.addEventListener('click', shareOnTelegram);
+        
+        // Withdrawal method change
+        withdrawMethod.addEventListener('change', updateNumberLabel);
+
+        // Functions
+        function initApp() {
+            // Check if user is logged in
+            auth.onAuthStateChanged(user => {
+                if (user) {
+                    currentUser = user;
+                    loadUserData();
+                    showPage('home-page');
+                    app.style.display = 'block';
+                    loginPage.style.display = 'none';
+                    registerPage.style.display = 'none';
+                } else {
+                    showPage('login-page');
+                    app.style.display = 'none';
+                }
+            });
+        }
+
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            auth.signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    // Login successful
+                    currentUser = userCredential.user;
+                    loadUserData();
+                    showPage('home-page');
+                    app.style.display = 'block';
+                    loginPage.style.display = 'none';
+                })
+                .catch((error) => {
+                    alert('Login failed: ' + error.message);
+                });
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            
+            auth.createUserWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    // Registration successful
+                    currentUser = userCredential.user;
+                    
+                    // Create user data in Firebase
+                    const userRef = db.ref('users/' + currentUser.uid);
+                    userRef.set({
+                        name: name,
+                        email: email,
+                        balance: 1,
+                        totalEarnings: 1,
+                        totalAds: 1,
+                        totalReferrals: 0,
+                        username: '@' + name.toLowerCase().replace(/\s+/g, ''),
+                        joinDate: new Date().toISOString()
+                    }).then(() => {
+                        loadUserData();
+                        showPage('home-page');
+                        app.style.display = 'block';
+                        registerPage.style.display = 'none';
+                    });
+                })
+                .catch((error) => {
+                    alert('Registration failed: ' + error.message);
+                });
+        }
+
+        function loadUserData() {
+            if (!currentUser) return;
+            
+            const userRef = db.ref('users/' + currentUser.uid);
+            userRef.on('value', (snapshot) => {
+                userData = snapshot.val();
+                if (userData) {
+                    // Update UI with user data
+                    document.getElementById('user-balance').textContent = userData.balance + 'BDT';
+                    document.getElementById('total-earnings').textContent = userData.totalEarnings + 'BDT';
+                    document.getElementById('total-ads').textContent = userData.totalAds;
+                    document.getElementById('withdraw-balance').textContent = userData.balance + 'BDT';
+                    document.getElementById('profile-balance').textContent = userData.balance + 'BDT';
+                    document.getElementById('profile-earnings').textContent = userData.totalEarnings + 'BDT';
+                    document.getElementById('profile-username').textContent = userData.username;
+                    document.getElementById('total-referrals').textContent = userData.totalReferrals;
+                    
+                    // Update task progress
+                    const completed = userData.totalAds || 1;
+                    const total = 30;
+                    const progress = (completed / total) * 100;
+                    document.getElementById('completed-tasks').textContent = completed;
+                    document.getElementById('remaining-tasks').textContent = total - completed;
+                    document.getElementById('task-progress').style.width = progress + '%';
+                }
+            });
+        }
+
+        function startTask() {
+            // Show Monetag ad
+            if (typeof show_9943616 !== 'undefined') {
+                show_9943616();
+                
+                // Simulate earning after watching ad
+                setTimeout(() => {
+                    // Update user data in Firebase
+                    const userRef = db.ref('users/' + currentUser.uid);
+                    userRef.update({
+                        balance: userData.balance + 1,
+                        totalEarnings: userData.totalEarnings + 1,
+                        totalAds: userData.totalAds + 1
+                    }).then(() => {
+                        alert('Task completed! You earned 1 BDT.');
+                        loadUserData(); // Refresh data
+                    });
+                }, 3000); // Simulate 3 seconds for ad completion
+            } else {
+                alert('Ad system is not available. Please try again later.');
+            }
+        }
+
+        function handleWithdraw(e) {
+            e.preventDefault();
+            const method = document.getElementById('withdraw-method').value;
+            const amount = parseInt(document.getElementById('withdraw-amount').value);
+            const number = document.getElementById('withdraw-number').value;
+            
+            if (!method) {
+                alert('Please select a withdrawal method.');
+                return;
+            }
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount.');
+                return;
+            }
+            
+            if (amount > userData.balance) {
+                alert('Insufficient balance.');
+                return;
+            }
+            
+            if (!number) {
+                alert('Please enter your ' + method + ' number.');
+                return;
+            }
+            
+            // Create withdrawal request in Firebase
+            const withdrawRef = db.ref('withdrawals').push();
+            withdrawRef.set({
+                userId: currentUser.uid,
+                userName: userData.name,
+                method: method,
+                amount: amount,
+                number: number,
+                status: 'pending',
+                timestamp: new Date().toISOString()
+            }).then(() => {
+                // Update user balance
+                const userRef = db.ref('users/' + currentUser.uid);
+                userRef.update({
+                    balance: userData.balance - amount
+                }).then(() => {
+                    alert('Withdrawal request submitted successfully!');
+                    document.getElementById('withdraw-form').reset();
+                    loadUserData(); // Refresh data
+                });
+            });
+        }
+
+        function updateNumberLabel() {
+            const method = withdrawMethod.value;
+            if (method === 'bkash') {
+                numberLabel.textContent = 'Enter Your Bkash Number';
+            } else if (method === 'nagad') {
+                numberLabel.textContent = 'Enter Your Nagad Number';
+            } else {
+                numberLabel.textContent = 'Enter Your Bkash/Nagad Number';
+            }
+        }
+
+        function copyReferralLink() {
+            const referralLink = document.getElementById('referral-link');
+            referralLink.select();
+            document.execCommand('copy');
+            alert('Referral link copied to clipboard!');
+        }
+
+        function shareOnTelegram() {
+            const referralLink = document.getElementById('referral-link').value;
+            const text = encodeURIComponent('Join SAM Network and start earning money! Use my referral link: ' + referralLink);
+            window.open('https://t.me/share/url?url=' + referralLink + '&text=' + text, '_blank');
+        }
+
+        // Initialize number label
+        updateNumberLabel();
+    </script>
+</body>
+</html>
